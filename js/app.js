@@ -113,7 +113,6 @@ class KataminoApp {
 
       // Add drag start listener
       if (isActive && !isPlaced) {
-        wrapper.setAttribute('draggable', 'true');
         wrapper.addEventListener('mousedown', (e) => this.board.startDrag(e, pieceId, false));
         wrapper.addEventListener('touchstart', (e) => this.board.startDrag(e, pieceId, false), { passive: false });
       }
@@ -183,10 +182,8 @@ class KataminoApp {
     
     if (isPlaced) {
       wrapper.classList.add('placed');
-      wrapper.removeAttribute('draggable');
     } else {
       wrapper.classList.remove('placed');
-      wrapper.setAttribute('draggable', 'true');
     }
   }
 
